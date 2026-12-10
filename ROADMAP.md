@@ -1,23 +1,19 @@
 # Roadmap: self-healing-sdn
 
-Total effort: about 2–3 weeks part-time. Each phase ends with something you can demo. Tag it (`v0.1`, `v0.2`, …) when its "done when" test passes.
-
-## Phase 0: Environment (half a day to a day)
+## Phase 0: Environment 
 
 Goal: a controller and a Mininet network that talk to each other.
 
 - [ ] Install Mininet and Open vSwitch with `sudo apt install mininet openvswitch-switch`, then check with `sudo mn --test pingall`.
-- [ ] Choose the controller framework. Ryu 4.34 is unmaintained, and current Python, setuptools and eventlet versions break its installation. Two options:
-  - A) Use the course environment, where Ryu already works.
-  - B) Use os-ken, the maintained fork of Ryu: `pip install os-ken`, run apps with `osken-manager`, and write imports with `os_ken` instead of `ryu`. The API is the same, so the course examples port over by renaming the imports. `requirements.txt` uses this option.
-- [ ] Run the stock learning switch: `osken-manager os_ken.app.simple_switch_13` (or `ryu-manager ryu.app.simple_switch_13`), together with `sudo mn --topo linear,3 --controller remote --switch ovsk,protocols=OpenFlow13`.
+- [ ] Install Ryu: `pip install -r requirements.txt` (Ryu 4.34 with a compatible eventlet), then check with `ryu-manager --version`.
+- [ ] Run the stock learning switch: `ryu-manager ryu.app.simple_switch_13`, together with `sudo mn --topo linear,3 --controller remote --switch ovsk,protocols=OpenFlow13`.
 - [ ] Inspect the flows: `sudo ovs-ofctl -O OpenFlow13 dump-flows s1`.
 
 Done when: `pingall` succeeds and you can explain every entry in the flow dump.
 
 Pitfall: a learning switch on a ring topology causes a broadcast storm. Phase 1 fixes exactly that.
 
-## Phase 1: Topology discovery and loop-free routing (3–4 days)
+## Phase 1: Topology discovery and loop-free routing
 
 Goal: your own controller forwards traffic on shortest paths in any topology, rings included.
 
@@ -33,7 +29,7 @@ Done when: `pingall` passes with zero loss on a ring and on a six-switch mesh, a
 
 Concepts: OpenFlow match and actions, the table-miss entry, PacketIn and PacketOut, LLDP, ARP.
 
-## Phase 2: Failure detection and reactive rerouting (3 days)
+## Phase 2: Failure detection and reactive rerouting
 
 Goal: when a link goes down, traffic moves to another path automatically.
 
@@ -46,7 +42,7 @@ Done when: the script prints the outage in milliseconds and `results/recovery_re
 
 Note: in Mininet the controller sees a link cut immediately. In real networks, detection itself takes time (loss of signal, BFD, LLDP timeouts). Say so in the README.
 
-## Phase 3: Proactive protection with fast-failover groups (2–3 days)
+## Phase 3: Proactive protection with fast-failover groups
 
 Goal: the switch moves to a backup path by itself, without asking the controller.
 
@@ -59,7 +55,7 @@ Done when: the plot shows both methods over 20 runs each, and the README explain
 
 Concepts: group tables, bucket liveness, local repair vs. global repair.
 
-## Phase 4: Congestion-aware rerouting (3–4 days)
+## Phase 4: Congestion-aware rerouting
 
 Goal: the controller moves flows away from a busy link.
 
@@ -72,7 +68,7 @@ Done when: a plot shows link utilisation over time and the throughput gain, and 
 
 Concepts: counters vs. rates, polling interval vs. reaction time, oscillation and hysteresis.
 
-## Phase 5: Packaging and portfolio polish (2 days)
+## Phase 5: Packaging and portfolio polish
 
 - [ ] `topologies/zoo.py`: load a real topology from the Internet Topology Zoo (GraphML) into Mininet, and run the recovery experiment on it.
 - [ ] `make demo`: one command that starts a topology, cuts a link and prints the outage.

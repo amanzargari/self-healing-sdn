@@ -18,7 +18,7 @@ flowchart LR
     S3 --- S4((s4))
     S4 --- S1
   end
-  subgraph ctl["Controller (Ryu / os-ken)"]
+  subgraph ctl["Controller (Ryu)"]
     D["Topology discovery<br/>LLDP + host learning"] --> G[("Graph<br/>networkx")]
     M["Monitor<br/>port statistics"] --> G
     G --> R["Path computation<br/>shortest, disjoint, k-shortest"]

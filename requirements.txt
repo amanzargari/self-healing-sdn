@@ -1,11 +1,3 @@
-# Controller environment. Option B from ROADMAP Phase 0: os-ken, the maintained fork of Ryu.
-# If you use the course environment with Ryu instead, drop os-ken and run `make controller MANAGER=ryu-manager`.
-os-ken
-networkx
-matplotlib
-pandas
-pytest
-ruff
-# Mininet and Open vSwitch come from apt (sudo apt install mininet openvswitch-switch).
-# Mininet's Python API runs with the system python3 as root, so experiments write CSV
-# and plotting runs in this virtual environment.
+# Controller environment: Ryu (ROADMAP Phase 0).
+ryu==4.34
+eventlet==0.30.2  # Ryu 4.34 breaks with newer eventlet releases

@@ -1,4 +1,4 @@
-MANAGER ?= osken-manager
+MANAGER ?= ryu-manager
 TOPO ?= ring
 SWITCHES ?= 4
 RUNS ?= 20
@@ -8,7 +8,7 @@ RUNS ?= 20
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "} {printf "  %-12s %s\n", $$1, $$2}'
 
-controller: ## Run the controller with LLDP link discovery (MANAGER=osken-manager|ryu-manager)
+controller: ## Run the controller with LLDP link discovery
 	$(MANAGER) --observe-links controller/app.py
 
 topo: ## Start a Mininet topology (TOPO=ring|mesh|zoo, SWITCHES=n)
