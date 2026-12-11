@@ -22,3 +22,5 @@ results/raw/
 .idea/
 
 docs/*.png
+
+.claude/
